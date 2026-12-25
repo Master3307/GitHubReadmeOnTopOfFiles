@@ -13,8 +13,8 @@
 // @homepageURL  https://github.com/Master3307/GitHubReadmeOnTopOfFiles
 // @supportURL   https://github.com/Master3307/GitHubReadmeOnTopOfFiles/issues
 // @icon         https://github.com/favicon.ico
-// @updateURL    https://raw.githubusercontent.com/Master3307/GitHubReadmeOnTopOfFiles/refs/heads/master/githubreadmeontopoffiles.userscript.js
-// @downloadURL  https://raw.githubusercontent.com/Master3307/GitHubReadmeOnTopOfFiles/refs/heads/master/githubreadmeontopoffiles.userscript.js
+// @updateURL    https://github.com/Master3307/GitHubReadmeOnTopOfFiles/raw/refs/heads/master/githubreadmeontopoffiles.user.js
+// @downloadURL  https://github.com/Master3307/GitHubReadmeOnTopOfFiles/raw/refs/heads/master/githubreadmeontopoffiles.user.js
 // ==/UserScript==
 
 (() => {
