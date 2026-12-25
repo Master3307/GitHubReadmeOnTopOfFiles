@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub README before files
 // @namespace    https://github.com/
-// @version      7.0.0
+// @version      7.1.0
 // @author       MrKoby07
 // @description  Displays the rendered README above the file list on GitHub repository home pages
 // @license      MIT
@@ -116,6 +116,16 @@
     return current || null;
   }
 
+  // Plain-text READMEs have the README tab but no rendered markdown article.
+  function hasReadme(element) {
+    return (
+      element.querySelector("article.markdown-body") !== null ||
+      Array.from(element.querySelectorAll("nav a")).some(
+        (link) => link.textContent.trim() === "README",
+      )
+    );
+  }
+
   function detectLayout() {
     const root =
       document.querySelector('react-app[app-name="code-view"]') ||
@@ -149,8 +159,7 @@
 
     // Find the README branch beside the file browser, including its tabs.
     const readme = Array.from(host.children).find(
-      (element) =>
-        element !== browser && element.querySelector("article.markdown-body"),
+      (element) => element !== browser && hasReadme(element),
     );
 
     if (!readme) return null;
@@ -170,31 +179,15 @@
       return null;
     }
 
-    const article = readme.querySelector("article.markdown-body");
-
-    // Locate the card that contains both the README header and markdown.
+    // The card is the first wrapper holding both the README header and content.
     // This avoids depending on GitHub's generated Box_* class names.
-    let contentBranch = article;
-    let card = null;
+    let card = readme;
 
-    while (
-      contentBranch.parentElement &&
-      contentBranch.parentElement !== host
-    ) {
-      const parent = contentBranch.parentElement;
-
-      if (parent.children.length > 1) {
-        card = parent;
-        break;
-      }
-
-      contentBranch = parent;
+    while (card.children.length === 1) {
+      card = card.firstElementChild;
     }
 
-    const header =
-      card && card.firstElementChild !== contentBranch
-        ? card.firstElementChild
-        : null;
+    const header = card.firstElementChild;
 
     return {
       host,
