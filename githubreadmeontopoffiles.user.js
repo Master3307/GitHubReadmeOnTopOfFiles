@@ -128,6 +128,8 @@
 
   function detectLayout() {
     const root =
+      // The only container that signed-in and signed-out pages share.
+      document.querySelector("#repos-split-pane-content") ||
       document.querySelector('react-app[app-name="code-view"]') ||
       document.querySelector("#repo-content-pjax-container");
 
