@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub README before files
 // @namespace    https://github.com/
-// @version      7.1.0
+// @version      7.1.2
 // @author       MrKoby07
 // @description  Displays the rendered README above the file list on GitHub repository home pages
 // @license      MIT
@@ -80,11 +80,13 @@
     [${ATTR}="files"] {
       order: 40 !important;
       min-width: 0 !important;
-      margin-top: var(--base-size-8, 8px) !important;
+      margin-top: var(--base-size-16, 16px) !important;
     }
 
     [${ATTR}="files"] table {
       margin-top: 0 !important;
+      /* GitHub omits this edge because the commit bar normally sits on it. */
+      border-top: 1px solid var(--borderColor-default, #d1d9e0) !important;
       border-top-left-radius: var(--borderRadius-medium, 6px) !important;
       border-top-right-radius: var(--borderRadius-medium, 6px) !important;
       border-bottom-left-radius: var(--borderRadius-medium, 6px) !important;
